@@ -2,9 +2,8 @@
 ## Build docker image and run container
 
 1. `cd /path_to_rukkit`
-2. `docker build -t rukkit ./`
-3. ```docker run -i -t -v `pwd`:/rukkit rukkit```
-4. now you are in the container and ran bash.
+2. ```docker run -i -t -p 25565:25565 -v `pwd`:/rukkit momonga/rukkit```
+3. now you are in the container and ran bash.
 
 ## Build rukkit jar file at _bash inside docker container_
 
