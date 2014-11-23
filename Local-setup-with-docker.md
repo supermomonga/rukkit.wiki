@@ -1,2 +1,3 @@
 
-```docker run -i -t -v `pwd`:/rukkit momonga/rukkit:1.7.9```
+1. `docker build -t rukkit ./`
+2. ```docker run -i -t -v `pwd`:/rukkit rukkit```
