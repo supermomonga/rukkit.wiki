@@ -1,0 +1,7 @@
+- Java8
+  - がんばる(Visit oracle website)
+- leiningen
+  - `brew install leiningen`
+- Vagrant and VirtualBox
+  - `brew cask install virtualbox`
+  - `brew install vagrant`
