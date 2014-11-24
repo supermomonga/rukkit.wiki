@@ -11,7 +11,7 @@
 
 1. `git clone git@github.com:supermomonga/rukkit.git`にて、手元にRukkitプロジェクトをクローンしてきます
 2. `cd ./rukkit`により、クローンしたプロジェクトへ移動します
-3. `docker run -i -t -p 25565:25565 -v `pwd`:/rukkit momonga/rukkit`を実行します
+3. ```docker run -i -t -p 25565:25565 -v `pwd`:/rukkit momonga/rukkit```を実行します
   - rukkitのビルドが行われた後、craftbukkitのコンソールが立ち上がります。Rukkitプラグインが読み込まれ、以下の様な表示がされれば成功です。
   - ![](http://d.pr/i/1jgIA+)
 4. Minecraftを起動し、`localhost:25565`へ接続できることを確認します。
