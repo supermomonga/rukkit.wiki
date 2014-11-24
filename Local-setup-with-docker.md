@@ -1,15 +1,30 @@
+このページでは、dockerを利用して簡単にローカルでRukkitの開発環境を揃える方法を解説します。
 
-## Build docker image and run container
+## 必要なもの
 
-1. `cd /path_to_rukkit`
-2. ```docker run -i -t -p 25565:25565 -v `pwd`:/rukkit momonga/rukkit```
-3. now you are in the container and ran bash.
+- git
+- docker
 
-## Build rukkit jar file at _bash inside docker container_
+`docker version`コマンドで、dockerデーモンが正常に動作しているかや、それぞれのバージョンを確認できます。
 
-1. `cd /rukkit`
-2. `lein uberjar`
+## 最新のRukkitをビルドしてcraftbukkitで動作させるまでの手順
 
-## Run craftbukkit at _bash inside docker container_
+1. `git clone git@github.com:supermomonga/rukkit.git`にて、手元にRukkitプロジェクトをクローンしてきます
+2. `cd ./rukkit`により、クローンしたプロジェクトへ移動します
+3. `docker run -i -t -p 25565:25565 -v `pwd`:/rukkit momonga/rukkit`を実行します
+  - rukkitのビルドが行われた後、craftbukkitのコンソールが立ち上がります。以下の様な表示がされれば成功です。
+  - ![](http://d.pr/i/1jgIA+)
+4. Minecraftを起動し、`localhost:25565`へ接続できることを確認します。
+4. craftbukkitコンソールで`stop`と打鍵し`<CR>`すれば終了します。
 
-1. `craftbukkit`
+## Rukkitソースコードを書き換えた後、実際にビルドし動作を確認するまでの手順
+
+1. ソースコードを編集します
+2. 上記「最新のRukkitをビルドしてcraftbukkitで動作させるまでの手順」を行います。
+  - dockerコンテナにカレントディレクトリのファイルが同期されるので、ビルド時にカレントディレクトリの最新ソースコードが使用されます。
+
+## dockerコンテナ内のシェルで再ビルドする方法
+
+craftbukkitは初回起動時に地形データをある程度生成するため、起動に30秒1分ほどかかります。毎回この時間を待つのが面倒なので、以下にコンテナをデーモン化し、コンテナ内でプロジェクトの再ビルド、craftbukkitの再起動を行う方法を解説します
+
+（あとでかく）
