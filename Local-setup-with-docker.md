@@ -27,4 +27,10 @@
 
 craftbukkitは初回起動時に地形データをある程度生成するため、起動に30秒1分ほどかかります。毎回この時間を待つのが面倒なので、以下にコンテナをデーモン化し、コンテナ内でプロジェクトの再ビルド、craftbukkitの再起動を行う方法を解説します
 
+1. `docker exec -it xxx bash`
+  - xxxに入れる名前は `docker ps -l` あたりで確認してください。
+1. `cd /rukkit/` 
+1. `lein uberjar`
+1. dockerデーモン側で `reload`
+
 （あとでかく）
